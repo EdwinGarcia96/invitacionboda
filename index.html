@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestra Boda - Edwin &amp; Andrea</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            50: '#fcf2f4',
+                            100: '#f3dada',
+                            800: '#5c131d',
+                            900: '#4a0e17',
+                            950: '#2d070c',
+                        },
+                        burgundy: {
+                            50: '#fcf2f4',
+                            100: '#f3dada',
+                            800: '#5c131d',
+                            900: '#4a0e17',
+                            950: '#2d070c',
+                        },
+                        gold: {
+                            300: '#eed082',
+                            400: '#e4bf64',
+                            500: '#d4af37',
+                            600: '#c5a059',
+                            700: '#a37f35',
+                        },
+                        cream: '#faf8f5',
+                    },
+                    fontFamily: {
+                        script: ['"Great Vibes"', 'cursive'],
+                        alex: ['"Alex Brush"', 'cursive'],
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        cinzel: ['"Cinzel"', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Custom styles -->
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- Application scripts (classic defer order for HTTP and file:// compatibility) -->
+    <script src="js/config.js" defer></script>
+    <script src="js/rsvp-api.js" defer></script>
+    <script src="js/app.js" defer></script>
+</head>
+
+<body class="bg-wedding-texture font-sans text-slate-700 antialiased selection:bg-gold-300 selection:text-navy-950">
+
+    <!-- 0. Interactive Welcome Envelope Modal -->
+    <div id="envelope-modal"
+        class="fixed inset-0 z-50 flex items-center justify-center bg-navy-950/90 backdrop-blur-md px-4 transition-opacity duration-700">
+        <div class="envelope-wrapper max-w-sm md:max-w-md w-full">
+            <div id="envelope"
+                class="envelope bg-navy-900 rounded-2xl shadow-2xl border border-gold-500/40 p-6 md:p-8 text-center relative overflow-hidden">
+
+                <!-- Corner watercolor botanical accents -->
+                <div class="absolute -top-6 -left-6 w-32 h-32 opacity-80 pointer-events-none">
+                    <svg viewBox="0 0 100 100" fill="none">
+                        <path d="M10,10 Q40,5 60,30 Q40,50 10,10" fill="#8b2635" opacity="0.3" />
+                        <path d="M5,20 Q30,40 50,70 Q20,60 5,20" fill="#4a0e17" opacity="0.4" />
+                        <circle cx="25" cy="25" r="15" fill="#d4af37" opacity="0.5" />
+                    </svg>
+                </div>
+                <div class="absolute -bottom-6 -right-6 w-32 h-32 opacity-80 pointer-events-none rotate-180">
+                    <svg viewBox="0 0 100 100" fill="none">
+                        <path d="M10,10 Q40,5 60,30 Q40,50 10,10" fill="#8b2635" opacity="0.3" />
+                        <path d="M5,20 Q30,40 50,70 Q20,60 5,20" fill="#4a0e17" opacity="0.4" />
+                        <circle cx="25" cy="25" r="15" fill="#d4af37" opacity="0.5" />
+                    </svg>
+                </div>
+
+                <!-- Envelope flap -->
+                <div
+                    class="envelope-flap absolute top-0 left-0 right-0 h-28 bg-navy-800 border-b border-gold-500/30 rounded-t-2xl shadow-md flex items-center justify-center">
+                    <div
+                        class="w-full h-full bg-[radial-gradient(#d4af37_1px,transparent_1px)] [background-size:12px_12px] opacity-10">
+                    </div>
+                </div>
+
+                <!-- Envelope body -->
+                <div class="relative z-10 pt-4 pb-2">
+                    <p class="font-cinzel text-[11px] uppercase tracking-[0.25em] text-gold-400 mb-3">
+                        Estás cordialmente invitado a la boda de
+                    </p>
+
+                    <h1
+                        class="font-script text-3xl sm:text-4xl md:text-5xl text-white my-2 gold-gradient-text leading-snug px-2">
+                        Edwin &amp; Andrea
+                    </h1>
+
+                    <div id="envelope-guest-card"
+                        class="my-6 py-4 px-3 bg-white/5 rounded-xl border border-white/10 backdrop-blur-sm max-w-xs mx-auto">
+                        <p id="envelope-guest-name" class="font-serif italic text-gold-300 text-base loading-pulse">
+                            Cargando tu invitación...
+                        </p>
+                        <span id="envelope-spots-text"
+                            class="block text-[10px] uppercase font-cinzel tracking-widest text-slate-300 mt-1.5 leading-relaxed">
+                            Verificando tu pase personalizado
+                        </span>
+                    </div>
+
+                    <!-- Interactive wax seal button -->
+                    <button id="open-envelope-btn" type="button"
+                        class="group relative inline-flex flex-col items-center justify-center cursor-pointer focus:outline-none my-2">
+                        <span
+                            class="text-[10px] uppercase font-cinzel tracking-widest text-gold-300 mb-2 group-hover:scale-105 transition-transform">
+                            ✨ Clic aquí para abrir ✨
+                        </span>
+
+                        <div
+                            class="wax-seal w-16 h-16 rounded-full bg-gradient-to-br from-gold-400 via-gold-500 to-gold-700 flex items-center justify-center border-2 border-gold-300 relative">
+                            <div
+                                class="w-12 h-12 rounded-full border border-gold-300/60 flex items-center justify-center">
+                                <span class="font-cinzel font-bold text-navy-950 text-sm tracking-wider">E&amp;A</span>
+                            </div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1. Hero Section -->
+    <header
+        class="min-h-screen flex flex-col justify-center items-center px-4 relative overflow-hidden text-center py-16">
+
+        <!-- Upper botanical ornaments -->
+        <div class="absolute top-0 inset-x-0 flex justify-between pointer-events-none opacity-40">
+            <svg class="w-36 h-36 md:w-56 md:h-56 text-navy-900" viewBox="0 0 200 200" fill="currentColor">
+                <path d="M0,0 Q100,20 120,100 Q40,120 0,0 Z" opacity="0.6" />
+                <path d="M20,0 Q140,60 80,160 Q20,100 20,0 Z" opacity="0.4" />
+            </svg>
+            <svg class="w-36 h-36 md:w-56 md:h-56 text-navy-900 transform scale-x-[-1]" viewBox="0 0 200 200"
+                fill="currentColor">
+                <path d="M0,0 Q100,20 120,100 Q40,120 0,0 Z" opacity="0.6" />
+                <path d="M20,0 Q140,60 80,160 Q20,100 20,0 Z" opacity="0.4" />
+            </svg>
+        </div>
+
+        <p class="font-cinzel uppercase tracking-[0.3em] text-xs text-navy-800 font-semibold mb-4">
+            ¡Nos Casamos!
+        </p>
+
+        <!-- Couple names -->
+        <h1
+            class="font-script text-5xl sm:text-6xl md:text-8xl my-2 gold-gradient-text drop-shadow-sm leading-normal px-2 py-1">
+            Edwin <span
+                class="text-navy-900 font-serif italic text-3xl sm:text-4xl md:text-6xl block sm:inline sm:mx-2">&amp;</span>
+            Andrea
+        </h1>
+
+        <p class="font-cinzel tracking-[0.2em] text-xs md:text-sm text-slate-600 uppercase mb-8">
+            14 de Febrero de 2027 • San Salvador
+        </p>
+
+        <!-- Couple portrait in gold oval frame -->
+        <div class="my-6 relative group">
+            <div
+                class="w-64 h-80 md:w-72 md:h-96 rounded-[50%] overflow-hidden border-4 border-gold-500/60 shadow-2xl p-1.5 bg-white transform transition-transform duration-500 group-hover:scale-[1.02]">
+                <img src="images/principal.jpeg" alt="Edwin y Andrea" class="w-full h-full object-cover rounded-[50%]">
+            </div>
+            <div
+                class="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-white/90 backdrop-blur-sm border border-gold-500/40 px-6 py-1.5 rounded-full shadow-md">
+                <span class="font-cinzel text-[10px] uppercase tracking-widest text-navy-900 font-bold">Nuestra
+                    Historia</span>
+            </div>
+        </div>
+
+        <!-- Bible verse -->
+        <div class="max-w-md mx-auto mt-8 px-6 text-center">
+            <p class="font-serif italic text-slate-700 text-base md:text-lg leading-relaxed">
+                "Así que ya no son dos, sino una sola carne. Por tanto, lo que Dios ha unido, que no lo separe nadie."
+            </p>
+            <span class="block mt-2 font-cinzel text-xs uppercase tracking-widest text-gold-700 font-semibold">
+                — Mateo 19:6
+            </span>
+        </div>
+
+    </header>
+
+    <!-- 2. Save the Date Calendar -->
+    <section class="py-16 px-4 max-w-xl mx-auto text-center">
+        <div class="bg-white rounded-3xl p-8 md:p-10 shadow-xl border border-gold-500/20 relative overflow-hidden">
+
+            <p class="font-cinzel uppercase tracking-[0.25em] text-xs text-gold-700 font-bold mb-1">Guarda el Día</p>
+            <h2 class="font-script text-5xl text-navy-900 mb-6">Reserva la Fecha</h2>
+
+            <!-- Calendar card -->
+            <div class="bg-cream rounded-2xl p-6 border border-slate-200/80 shadow-inner max-w-xs mx-auto">
+                <div
+                    class="font-cinzel text-base font-bold tracking-widest text-navy-900 pb-3 border-b border-gold-400/40 mb-4">
+                    FEBRERO 2027
+                </div>
+
+                <div class="grid grid-cols-7 gap-2 text-center text-xs font-semibold text-slate-500 mb-3 font-cinzel">
+                    <span>DOM</span><span>LUN</span><span>MAR</span><span>MIÉ</span><span>JUE</span><span>VIE</span><span>SÁB</span>
+                </div>
+
+                <!-- February 2027 days (starts on Monday, Feb 1; Feb 14 is Sunday) -->
+                <div class="grid grid-cols-7 gap-2 text-center text-sm font-serif text-slate-700">
+                    <span aria-hidden="true"></span><span class="p-1">1</span><span class="p-1">2</span><span class="p-1">3</span><span
+                        class="p-1">4</span><span class="p-1">5</span><span class="p-1">6</span>
+                    <span class="p-1">7</span><span class="p-1">8</span><span class="p-1">9</span><span class="p-1">10</span><span
+                        class="p-1">11</span><span class="p-1">12</span><span class="p-1">13</span>
+
+                    <!-- Highlighted wedding date (Sunday, Feb 14) -->
+                    <div class="relative flex items-center justify-center p-1">
+                        <span class="relative z-10 font-bold text-white text-xs">14</span>
+                        <div
+                            class="absolute inset-0 m-auto w-7 h-7 bg-navy-900 rounded-full border border-gold-400 flex items-center justify-center shadow-md animate-pulse">
+                        </div>
+                    </div>
+
+                    <span class="p-1">15</span><span class="p-1">16</span><span class="p-1">17</span><span
+                        class="p-1">18</span><span class="p-1">19</span><span class="p-1">20</span>
+                    <span class="p-1">21</span><span class="p-1">22</span><span class="p-1">23</span><span class="p-1">24</span><span
+                        class="p-1">25</span><span class="p-1">26</span><span class="p-1">27</span>
+                    <span class="p-1">28</span>
+                </div>
+            </div>
+
+            <!-- Add to Google Calendar button -->
+            <div class="mt-8">
+                <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Boda+Edwin+y+Andrea&dates=20270214T160000/20270215T020000&ctz=America/El_Salvador&details=¡Acompáñanos+a+celebrar+nuestra+boda!&location=San+Salvador,+El+Salvador"
+                    target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center space-x-2 bg-navy-900 hover:bg-gold-600 text-white px-6 py-3 rounded-full text-xs font-cinzel uppercase tracking-wider transition-all duration-300 shadow-md">
+                    <span>🗓️ Agregar a Google Calendar</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Countdown Timer -->
+    <section class="navy-gradient-bg text-white py-12 px-4 text-center shadow-inner relative">
+        <h2 class="font-serif text-xl tracking-widest uppercase text-gold-300 mb-6">Faltan</h2>
+
+        <div class="grid grid-cols-4 max-w-md mx-auto gap-2 md:gap-4 font-serif">
+            <div class="bg-white/10 p-3 rounded-lg backdrop-blur-sm">
+                <span id="days" class="block text-2xl md:text-4xl font-bold text-gold-300">00</span>
+                <span class="text-[10px] uppercase tracking-wider text-slate-300">Días</span>
+            </div>
+            <div class="bg-white/10 p-3 rounded-lg backdrop-blur-sm">
+                <span id="hours" class="block text-2xl md:text-4xl font-bold text-gold-300">00</span>
+                <span class="text-[10px] uppercase tracking-wider text-slate-300">Horas</span>
+            </div>
+            <div class="bg-white/10 p-3 rounded-lg backdrop-blur-sm">
+                <span id="minutes" class="block text-2xl md:text-4xl font-bold text-gold-300">00</span>
+                <span class="text-[10px] uppercase tracking-wider text-slate-300">Minutos</span>
+            </div>
+            <div class="bg-white/10 p-3 rounded-lg backdrop-blur-sm">
+                <span id="seconds" class="block text-2xl md:text-4xl font-bold text-gold-300">00</span>
+                <span class="text-[10px] uppercase tracking-wider text-slate-300">Segundos</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Event Itinerary -->
+    <section class="py-20 px-4 max-w-3xl mx-auto text-center">
+        <p class="font-cinzel uppercase tracking-[0.25em] text-xs text-gold-700 font-bold mb-1">Programa del Día</p>
+        <h2 class="font-script text-5xl text-navy-900 mb-12">Itinerario</h2>
+
+        <div class="relative border-l-2 border-gold-500/50 mx-auto max-w-md space-y-12 pl-8 text-left">
+
+            <!-- Item 1: Ceremony -->
+            <div class="relative group">
+                <div
+                    class="absolute -left-[41px] top-0 w-10 h-10 rounded-full bg-white border-2 border-gold-500 flex items-center justify-center text-navy-900 shadow-md">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                            d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5m0 0h4m-4 0V11m0 0V7m0 4h4m-4 0H7" />
+                    </svg>
+                </div>
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+                    <span class="font-cinzel text-xs font-bold text-gold-700 tracking-wider">4:00 PM</span>
+                    <h3 class="font-serif text-xl font-bold text-navy-900 mt-1">Ceremonia Religiosa</h3>
+                    <p class="text-xs text-slate-500 mt-1">Unión sagrada y bendición de argollas</p>
+                </div>
+            </div>
+
+            <!-- Item 2: Photo Session -->
+            <div class="relative group">
+                <div
+                    class="absolute -left-[41px] top-0 w-10 h-10 rounded-full bg-white border-2 border-gold-500 flex items-center justify-center text-navy-900 shadow-md">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                            d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                        <circle cx="12" cy="13" r="3" stroke-width="1.5" />
+                    </svg>
+                </div>
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+                    <span class="font-cinzel text-xs font-bold text-gold-700 tracking-wider">5:30 PM</span>
+                    <h3 class="font-serif text-xl font-bold text-navy-900 mt-1">Sesión de Fotos</h3>
+                    <p class="text-xs text-slate-500 mt-1">Capturando momentos inolvidables con la familia</p>
+                </div>
+            </div>
+
+            <!-- Item 3: Reception -->
+            <div class="relative group">
+                <div
+                    class="absolute -left-[41px] top-0 w-10 h-10 rounded-full bg-white border-2 border-gold-500 flex items-center justify-center text-navy-900 shadow-md">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                            d="M21 15.546c-.523 0-1.046.151-1.5.454a2.7 2.7 0 01-3 0 2.7 2.7 0 00-3 0 2.7 2.7 0 01-3 0 2.7 2.7 0 00-3 0 2.7 2.7 0 01-1.5-.454M9 6v2m3-2v2m3-2v2M9 3h.01M12 3h.01M15 3h.01M3 21h18M3 10h18v11H3V10z" />
+                    </svg>
+                </div>
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+                    <span class="font-cinzel text-xs font-bold text-gold-700 tracking-wider">7:00 PM</span>
+                    <h3 class="font-serif text-xl font-bold text-navy-900 mt-1">Recepción &amp; Fiesta</h3>
+                    <p class="text-xs text-slate-500 mt-1">Bienvenida de invitados en Hacienda Linda Vista</p>
+                </div>
+            </div>
+
+            <!-- Item 4: Dinner & Toast -->
+            <div class="relative group">
+                <div
+                    class="absolute -left-[41px] top-0 w-10 h-10 rounded-full bg-white border-2 border-gold-500 flex items-center justify-center text-navy-900 shadow-md">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                            d="M12 8v13m0-13V3m0 0l-4 4m4-4l4 4" />
+                    </svg>
+                </div>
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+                    <span class="font-cinzel text-xs font-bold text-gold-700 tracking-wider">9:00 PM</span>
+                    <h3 class="font-serif text-xl font-bold text-navy-900 mt-1">Cena &amp; Brindis de Honor</h3>
+                    <p class="text-xs text-slate-500 mt-1">Banquete especial y palabras de los novios</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 5. Locations -->
+    <section class="py-16 px-4 max-w-4xl mx-auto text-center">
+        <p class="font-cinzel uppercase tracking-[0.25em] text-xs text-gold-700 font-bold mb-1">Lugares del Evento</p>
+        <h2 class="font-script text-5xl text-navy-900 mb-12">Ubicación</h2>
+
+        <div class="grid md:grid-cols-2 gap-8">
+            <!-- Ceremony Card -->
+            <div
+                class="bg-white p-8 rounded-3xl shadow-lg border border-gold-500/20 flex flex-col justify-between hover:border-gold-500/50 transition-all duration-300">
+                <div>
+                    <div
+                        class="w-16 h-16 mx-auto rounded-full bg-navy-50 flex items-center justify-center text-navy-900 mb-4 border border-gold-400/40">
+                        ⛪
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-navy-900 mb-1">Ceremonia Religiosa</h3>
+                    <span
+                        class="inline-block font-cinzel text-xs uppercase tracking-wider text-gold-700 font-semibold mb-3">4:00
+                        PM</span>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                        Calle Inspírate Digital 123,<br>San Salvador, El Salvador
+                    </p>
+                </div>
+                <a href="https://maps.google.com/?q=San+Salvador" target="_blank" rel="noopener noreferrer"
+                    class="inline-block bg-navy-900 text-white px-6 py-3 rounded-full text-xs font-cinzel uppercase tracking-wider hover:bg-gold-600 transition-colors shadow-md">
+                    📍 Ver en Google Maps
+                </a>
+            </div>
+
+            <!-- Reception Card -->
+            <div
+                class="bg-white p-8 rounded-3xl shadow-lg border border-gold-500/20 flex flex-col justify-between hover:border-gold-500/50 transition-all duration-300">
+                <div>
+                    <div
+                        class="w-16 h-16 mx-auto rounded-full bg-navy-50 flex items-center justify-center text-navy-900 mb-4 border border-gold-400/40">
+                        🥂
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-navy-900 mb-1">Recepción y Fiesta</h3>
+                    <span
+                        class="inline-block font-cinzel text-xs uppercase tracking-wider text-gold-700 font-semibold mb-3">7:00
+                        PM</span>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                        Hacienda Linda Vista,<br>La Libertad, El Salvador
+                    </p>
+                </div>
+                <a href="https://maps.google.com/?q=La+Libertad+El+Salvador" target="_blank" rel="noopener noreferrer"
+                    class="inline-block bg-navy-900 text-white px-6 py-3 rounded-full text-xs font-cinzel uppercase tracking-wider hover:bg-gold-600 transition-colors shadow-md">
+                    📍 Ver en Google Maps
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Dress Code & Parking -->
+    <section class="py-16 px-4 max-w-4xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-8">
+
+            <!-- Dress Code -->
+            <div class="bg-white p-8 rounded-3xl shadow-lg border border-gold-500/20 text-center">
+                <div class="w-20 h-20 mx-auto mb-4 text-navy-900 flex items-center justify-center">
+                    <svg viewBox="0 0 64 64" fill="none" class="w-16 h-16 stroke-navy-900" stroke-width="1.5">
+                        <path d="M16 12L24 24V56H8V24L16 12Z" />
+                        <path d="M16 12L20 8H28L32 12" />
+                        <path d="M48 12L56 56H40L48 12Z" />
+                    </svg>
+                </div>
+                <h3 class="font-script text-4xl text-navy-900 mb-2">Dress Code</h3>
+                <span class="font-cinzel text-xs uppercase tracking-widest font-bold text-gold-700 block mb-4">Etiqueta
+                    Formal</span>
+
+                <p class="text-xs text-slate-600 leading-relaxed max-w-xs mx-auto">
+                    Agradecemos asistir con vestimenta formal.
+                </p>
+                <div
+                    class="mt-4 p-3 bg-amber-50 rounded-xl border border-amber-200 text-[11px] text-amber-900 font-medium">
+                    ⚠️ <strong>Nota:</strong> Colores reservados para la novia (blanco, beige). El color burdeos está
+                    reservado para las damas de honor.
+                </div>
+            </div>
+
+            <!-- Parking -->
+            <div
+                class="bg-white p-8 rounded-3xl shadow-lg border border-gold-500/20 text-center flex flex-col justify-center">
+                <div
+                    class="w-16 h-16 mx-auto rounded-full bg-navy-50 flex items-center justify-center text-navy-900 mb-4">
+                    🚗
+                </div>
+                <h3 class="font-serif text-2xl font-bold text-navy-900 mb-2">Estacionamiento Privado</h3>
+                <p class="text-xs text-slate-600 leading-relaxed max-w-xs mx-auto">
+                    Dentro de la hacienda hay un amplio espacio de estacionamiento para vehículos donde puedes dejar tu
+                    carro con total seguridad y vigilancia.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 7. Gift Registry / Lluvia de Sobres -->
+    <section class="py-16 px-4 max-w-xl mx-auto text-center">
+        <div class="bg-white p-8 md:p-10 rounded-3xl shadow-xl border border-gold-500/20">
+            <div
+                class="w-16 h-16 mx-auto rounded-full bg-gold-300/20 flex items-center justify-center text-gold-700 text-2xl mb-4">
+                ✉️
+            </div>
+            <h2 class="font-script text-5xl text-navy-900 mb-2">Lluvia de Sobres</h2>
+            <p class="font-cinzel text-xs uppercase tracking-widest text-slate-500 mb-6">Mesa de Regalos</p>
+
+            <p class="text-xs text-slate-600 leading-relaxed mb-6">
+                Tu presencia es nuestro mejor regalo. Si deseas hacernos un detalle en efectivo, dispondremos de un
+                buzón especial el día del evento.
+            </p>
+        </div>
+    </section>
+
+    <!-- 8. Personalized RSVP Section -->
+    <section id="rsvp-section" class="bg-navy-50/50 py-20 px-4 border-t border-gold-500/20">
+        <div class="max-w-xl mx-auto bg-white p-8 md:p-12 rounded-3xl shadow-md border border-gold-500/20 text-center">
+            <h2 class="font-script text-5xl text-navy-900 mb-2">Confirma tu asistencia</h2>
+            <p class="text-xs uppercase tracking-widest text-slate-500 mb-8 font-serif">Nos encantaría contar contigo
+            </p>
+
+            <!-- Loading State -->
+            <div id="rsvp-loading" class="py-8 flex flex-col items-center justify-center space-y-4">
+                <div class="loading-spinner" aria-hidden="true"></div>
+                <p class="text-sm text-slate-600 font-serif italic">Cargando los detalles de tu invitación...</p>
+            </div>
+
+            <!-- Error / Missing ID State -->
+            <div id="rsvp-error" class="hidden py-6 px-4 bg-cream rounded-2xl border border-gold-500/30 space-y-3">
+                <p id="rsvp-error-title" class="font-serif text-xl font-bold text-navy-900">
+                    No pudimos cargar tu invitación
+                </p>
+                <p id="rsvp-error-message" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    Verifica que hayas abierto tu enlace personalizado.
+                </p>
+                <div class="pt-2">
+                    <button id="rsvp-retry-btn" type="button"
+                        class="hidden inline-flex items-center justify-center bg-navy-900 text-white px-6 py-2.5 rounded-full text-xs font-cinzel uppercase tracking-wider hover:bg-gold-600 transition-colors shadow-md">
+                        Reintentar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Valid Guest Content -->
+            <div id="rsvp-content" class="hidden space-y-6 text-left">
+                <!-- Read-only guest identity card -->
+                <div class="bg-cream rounded-2xl p-4 sm:p-5 border border-gold-500/30 text-center">
+                    <span class="block font-cinzel text-[10px] uppercase tracking-[0.2em] text-gold-700 font-semibold">
+                        Invitación personal para
+                    </span>
+                    <p id="rsvp-guest-name" class="font-serif text-2xl font-bold text-navy-900 mt-1"></p>
+                    <p id="rsvp-guest-allowance" class="text-xs text-slate-500 mt-1"></p>
+                </div>
+
+                <!-- Saved RSVP status banner -->
+                <div id="rsvp-status-banner" class="hidden rsvp-status-banner" role="status">
+                    <p id="rsvp-status-summary" class="text-sm font-semibold"></p>
+                    <p class="text-xs opacity-85 mt-1">
+                        Puedes modificar tu respuesta aquí abajo cuando lo necesites.
+                    </p>
+                </div>
+
+                <!-- RSVP Form -->
+                <form id="rsvpForm" class="space-y-6" novalidate>
+                    <fieldset>
+                        <legend class="block text-xs uppercase tracking-wider text-slate-600 font-semibold mb-3">
+                            ¿Asistirás a nuestra boda?
+                        </legend>
+                        <div class="space-y-2.5 text-sm">
+                            <label
+                                class="flex items-center space-x-3 p-3 rounded-xl border border-slate-200 hover:border-gold-500/60 cursor-pointer transition-colors">
+                                <input type="radio" name="asistencia" value="SI"
+                                    class="w-4 h-4 accent-navy-900 text-navy-900 focus:ring-0">
+                                <span>Sí, asistiré con gusto</span>
+                            </label>
+                            <label
+                                class="flex items-center space-x-3 p-3 rounded-xl border border-slate-200 hover:border-gold-500/60 cursor-pointer transition-colors">
+                                <input type="radio" name="asistencia" value="NO"
+                                    class="w-4 h-4 accent-navy-900 text-navy-900 focus:ring-0">
+                                <span>Lamentablemente no podré ir</span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <!-- Dynamic Companions Selector -->
+                    <div id="rsvp-companions-group" class="hidden space-y-2">
+                        <label for="rsvp-companions"
+                            class="block text-xs uppercase tracking-wider text-slate-600 font-semibold">
+                            Número de acompañantes
+                        </label>
+                        <select id="rsvp-companions" name="acompanantes"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-navy-900 transition-all text-sm bg-white">
+                        </select>
+                        <p id="rsvp-companions-helper" class="text-xs text-slate-500"></p>
+                    </div>
+
+                    <button id="rsvp-submit-btn" type="submit"
+                        class="rsvp-submit-btn w-full bg-navy-900 text-white py-4 rounded-xl text-sm font-semibold uppercase tracking-wider hover:bg-gold-600 transition-colors shadow-lg shadow-navy-900/20">
+                        Enviar Confirmación
+                    </button>
+
+                    <!-- Accessible feedback live region -->
+                    <div id="rsvp-feedback" class="hidden rsvp-feedback" role="status" aria-live="polite"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer
+        class="py-10 bg-navy-950 text-center text-xs font-cinzel text-slate-500 uppercase tracking-widest border-t border-white/5">
+        <p class="gold-gradient-text font-script text-3xl normal-case mb-2">Edwin &amp; Andrea</p>
+        <p>14 de Febrero de 2027 • San Salvador, El Salvador</p>
+    </footer>
+
+</body>
+
+</html>
