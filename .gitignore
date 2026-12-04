@@ -1,0 +1,8 @@
+# Local Apps Script source (keep private on disk)
+apps-script/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.env
